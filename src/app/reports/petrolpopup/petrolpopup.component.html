@@ -1,0 +1,29 @@
+<div>
+<table style="border: 1px; width: 100%;">
+        <thead>
+          <tr style="background-color: rgb(179, 221, 207);">
+            <th style="width: 15%;">Filling Date</th>
+            <th style="width: 35%;">Bank Desc</th>
+            <th style="width: 20%;">My Desc</th>
+            <th style="width: 15%;">TotalPaid</th>
+            <th style="width: 15%;">Paid Using</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let report of reportData?.Table2">
+            <tr>
+              <td>{{report.FillingDate}}</td>
+              <td>{{report.BankDesc}}</td>
+              <td>{{report.MyDesc}}</td>
+              <td>{{report.TotalPaid}}</td>
+              <td [ngClass]="{ 'tdcolor': report.PaidUsing === 'SBI Credit Card' }">{{report.PaidUsing}}</td>
+            </tr>
+          </ng-container>
+          <tr *ngIf="reportData?.Table2?.length==0 || reportData==undefined || reportData==null">
+            <td colspan="5">
+              Loading petrol details. Please wait...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+</div>

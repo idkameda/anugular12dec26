@@ -1,0 +1,37 @@
+
+    <div style="height:500px; overflow:auto;">
+          <table style="border: 1px; width: 100%;">
+        <thead>
+          <tr style="background-color: rgb(179, 221, 207);">
+            <th style="width: 12%;">Tran Date</th>
+            <th style="width: 35%;">Bank Desc</th>
+            <!-- <th>Bank Desc2</th> -->
+            <th style="width: 28%;">MyDesc</th>
+            <th style="width: 12%;">Amt Deducted</th>
+            <th style="width: 12%;">Paid Using</th>
+            <!-- <th>Investment</th> -->
+            <!-- <th>AddedOn</th> -->
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let report of reportData?.Table">
+            <tr>
+              <td> {{report.TranDate}} 
+              </td>
+              <td><div class="box">{{report.BankDesc.substring(0, 23)}}</div></td>
+              <!-- <td>{{report.BankDesc2}}</td> -->
+              <td>{{report.MyDesc}}</td>
+              <td>{{report.AmtDeducted}}</td>
+              <td [ngClass]="{ 'tdcolor': report.PaidUsing === 'SBI Credit Card' }">{{report.PaidUsing}}</td>
+              <!-- <td>{{report.IsInvestment}}</td> -->
+              <!-- <td>{{report.AddedOn}}</td> -->
+            </tr>
+          </ng-container>
+          <tr *ngIf="reportData?.Table?.length==0 || reportData==undefined || reportData==null">
+            <td colspan="5">
+              Loading expenses. Please wait...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>

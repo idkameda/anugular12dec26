@@ -1,0 +1,131 @@
+
+<br>
+
+<div class="overlay" *ngIf="popupPetrolView">
+  <div class="popup">
+    <a class="close" (click)="popupPetrolView = false;">&times;</a>
+    <app-petrolpopup [MonthIn]="MonthIn" [YearIn]="YearIn"></app-petrolpopup>
+  </div>
+</div>
+<div class="overlay" *ngIf="popupExpenseView">
+  <div class="popup">
+    <a class="close" (click)="popupExpenseView = false;">&times;</a>
+    <app-expensepopup [MonthIn]="MonthIn" [YearIn]="YearIn"></app-expensepopup>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-6">
+  <button type="button" (click)="popup = true" class="btn btn-outline-secondary mr-3">
+    Add Expense
+  </button>
+  <button type="button" (click)="popupPetrol = true; FuelType='Petrol';" class="btn btn-outline-secondary mr-3">
+    Petrol
+  </button>
+  <button type="button" (click)="popupPetrol = true; FuelType='Diesel';" class="btn btn-outline-secondary mr-3">
+    Diesel
+  </button>
+  <div class="overlay" *ngIf="popup">
+      <div class="popup">
+        <a class="close" (click)="popup = false;loadGrid();">&times;</a>
+        <app-detailreport></app-detailreport>
+      </div>
+  </div>
+  <div class="overlay" *ngIf="popupPetrol">
+      <div class="popup">
+        <a class="close" (click)="popupPetrol = false;loadGrid();">&times;</a>
+    <app-diesel [FuelType]="getFuelType()"></app-diesel>
+      </div>
+  </div>
+  <br>
+  <br>
+  <app-filterreport [monthCount]="getMonthCount()"
+    (countRadioButtonSelectionChanged)="onReportCountRadioButtonChange($event)"></app-filterreport>
+
+  <div class="form-group" *ngFor="let report of reportData?.Table1"
+    style="padding-left: 5px;padding-right: 5px;padding-top: 10px;">
+   
+    <table style="width:95%;">
+      <tr>
+        <td style="width:25%">
+          Monthly Average:
+        </td>
+        <td style="width:25%">
+          {{report.Monthly_AVG}}
+        </td>
+        <td style="width:25%">
+          Total Expense
+        </td>
+        <td style="width:25%">
+          {{report.TotalExpense}}
+        </td>
+      </tr>
+      <tr>
+        <td>Petrol</td>
+        <td>{{report.Petrol}}</td>
+        <td>Diesel</td>
+        <td>{{report.Diesel}}</td>
+      </tr>
+      <tr>
+        <td>Investment</td>
+        <td>{{report.Investment}}</td>
+        <td>ATMWithdrawal</td>
+        <td>{{report.ATMWithdrawal}}</td>
+      </tr>
+      <tr>
+        <td>TotalExpense</td>
+        <td>{{report.TotalExpense}}</td>
+        <td>GrandTotal</td>
+        <td>{{report.GrandTotal}}</td>
+      </tr>
+    </table>
+  </div>
+</div>
+  <div class="col-md-6"><div class="chart-container" style="width: 100%;height: 250px;">
+    <canvas  id="MyChart" >{{ chart }}</canvas>
+  </div></div>
+</div>
+  <div style="padding-left: 5px;padding-right: 5px;">
+    <table style="border: 1px; width: 100%;">
+      <tr style="background-color: rgb(179, 221, 207);">
+        <th style="width: 5%;">Month</th>
+        <th style="width: 5%;">Month Nm</th>
+        <th style="width: 8%;">Year</th>
+        <th style="width: 8%;">Total Expense</th>
+        <th style="width: 8%;">Expense</th>
+        <th style="width: 8%;">Investment</th>
+        <th style="width: 8%;">Petrol</th>
+        <th style="width: 8%;">Diesel</th>
+        <th style="width: 8%;">ATMWithdrawal</th>
+        <th style="width: 8%;">SBI ATM</th>
+        <th style="width: 8%;">HDFC ATM</th>
+      </tr>
+      <tr *ngFor="let report of reportData?.Table">
+        <td>
+          <a [routerLink]="['/monthreport', report.MonthExp, report.YearExp]">
+            {{report.MonthExp}}
+          </a>
+        </td>
+        <td>
+          <a [routerLink]="['/monthreport', report.MonthExp, report.YearExp]">{{report.MonthNm}}</a>
+        </td>
+        <td>{{report.YearExp}}</td>
+        <td style="text-align: right;font-weight: bold;">{{report.TotalExpense | number : '.2-2'}}</td>
+        <td style="text-align: right;">
+                <a href="javascript:void(0)" 
+                (click)="popupExpenseView = true;getMonthIn(report.MonthExp);getYearIn(report.YearExp);" >
+                {{report.Expense | number : '.2-2'}}</a></td>
+        <td style="text-align: right;">{{report.Investment | number : '.2-2'}}</td>
+        <!-- <td style="text-align: right;">{{report.PetrolExpense | number : '.2-2'}}</td> -->
+           <td style="text-align: right;">
+                <a href="javascript:void(0)" 
+                (click)="popupPetrolView = true;getMonthIn(report.MonthExp);getYearIn(report.YearExp);" >
+                {{report.PetrolExpense | number : '.2-2'}}</a>
+              </td> 
+
+        <td style="text-align: right;">{{report.DieselExpense | number : '.2-2'}}</td>
+        <td style="text-align: right;">{{report.ATMWithdrawal}}</td>
+        <td>{{report.SBI_SB_ATM}}</td>
+        <td>{{report.HDFC_ATM}}</td>
+      </tr>
+    </table>
+  </div>
